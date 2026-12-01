@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parrilla La Brasa</title>
+<meta name="description" content="Parrilla de barrio en Palermo, CABA. Carta, horarios y reservas por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm neighbourhood parrilla, generous and unfussy
+   IDEA the chalkboard menu and the grill behind the counter
+   PICTURE the grill itself: cuts on the iron, embers glowing, smoke rising
+   COLOUR chalkboard green-black, chalk white, butcher-paper kraft, tomato red
+   TYPE Caveat Brush (chalk lettering) + Work Sans
+   LAYOUT title across the board, grill full-bleed beneath; phone: title, grill, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#f3e7d2,#14110e);--ink:light-dark(#221a14,#f1e9dc);--mute:light-dark(#6a5a4b,#b3a594);--board:#1c2621;--chalk:#f2efe6;--red:light-dark(#d33f26,#ec5a3f);--redd:#a92c17;--line:light-dark(#dbc9ab,#2f2a24);--card:light-dark(#fbf5ea,#1d1915);--ember:#ff7a2e}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,.hand{font-family:"Caveat Brush",cursive;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(34px,4.4vw,48px)}
+h3{font-size:18px;margin:0;line-height:1.25}
+p{margin:0}
+.lead{font-size:17px;max-width:60ch;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font:600 16px "Work Sans",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.pri{background:var(--red);color:#fff}
+.pri:hover{background:var(--redd)}
+.sec{border-color:currentColor;background:transparent;color:inherit}
+:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--board);color:var(--chalk)}
+nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-height:64px}
+.logo{font:400 30px "Caveat Brush",cursive;text-decoration:none;color:var(--chalk)}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{color:#cfd5cf;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:500}
+.links a:hover{color:#fff;background:#ffffff14}
+.hero{background:var(--board);color:var(--chalk)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero .lead{color:#c9cfc8;margin-top:14px}
+.open{display:inline-flex;align-items:center;gap:10px;font-weight:600;padding:8px 14px;border-radius:999px;background:#ffffff12;margin-bottom:16px}
+.open i{width:10px;height:10px;border-radius:50%;background:#8a8f8a}
+.open.on i{background:#7bdc8f;box-shadow:0 0 0 4px #7bdc8f33}
+.side{display:grid;gap:16px}
+.side .row{display:flex;gap:12px;flex-wrap:wrap}
+.side .row .btn{flex:1 1 160px}
+.hours{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;color:#c9cfc8;font-size:15px}
+.hours b{color:var(--chalk);font-weight:600}
+.fig{position:relative;height:clamp(230px,32vw,420px);background:var(--board)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.smoke{animation:rise 5s ease-in infinite;opacity:0}
+.smoke.b{animation-delay:1.6s}.smoke.c{animation-delay:3.2s}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}25%{opacity:.5}100%{opacity:0;transform:translateY(-140px)}}
+@media(prefers-reduced-motion:reduce){.smoke{animation:none;opacity:.35}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 8px}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "Work Sans",sans-serif;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 0;border-bottom:1.5px dotted var(--line)}
+.dish .pr{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dish p{color:var(--mute);font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tags span{font-size:13px;padding:1px 8px;border-radius:999px;background:light-dark(#ead8b8,#2c251d);color:var(--ink)}
+.empty{padding:24px 0;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.res{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.f{display:grid;gap:8px;margin-bottom:20px}
+.lbl{font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:48px;min-width:64px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px/1.15 "Work Sans",sans-serif;cursor:pointer}
+.chip small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip[aria-pressed=true] small{color:#fff;opacity:.85}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:var(--bg)}
+.step button{width:48px;height:48px;border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer;border-radius:999px}
+.step output{min-width:5.5em;text-align:center;font-weight:700}
+input{font:16px "Work Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid light-dark(#bba78a,#4a4036);border-radius:10px;min-height:48px;padding:0 12px;width:100%}
+.board{background:var(--board);color:var(--chalk);border-radius:12px;padding:24px;position:sticky;top:88px}
+.board dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:14px 0 20px}
+.board dt{color:#aeb6ae}
+.board dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.board .btn{width:100%}
+.ok{font-size:14px;color:#c9cfc8;margin-top:10px;min-height:1.4em}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.info p{color:var(--mute)}
+.info strong{color:var(--ink);white-space:nowrap}
+.info h3{margin-bottom:8px;font-size:20px}
+footer{background:var(--board);color:#aeb6ae;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+@media(max-width:860px){.menu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero .top,.rgrid{grid-template-columns:minmax(0,1fr)}.board{position:static}.links{display:none}nav .btn{margin-left:auto}}
+@media(max-width:600px){.info{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap band" style="padding-block:6px">
+  <a class="logo" href="#inicio">La Brasa</a>
+  <div class="links"><a href="#carta">Carta</a><a href="#reservas">Reservas</a><a href="#donde">Dónde estamos</a></div>
+  <a class="btn pri" href="#reservas">Reservar</a>
+</div></nav>
+
+<header class="hero" id="inicio">
+  <div class="band wrap top">
+    <div>
+      <span class="open" id="open"><i></i><span>Calculando horario…</span></span>
+      <h1>Parrilla a la leña en Palermo, con el fuego prendido desde el mediodía.</h1>
+      <p class="lead">Cortes de novillo madurados en cámara, achuras de la casa y provoleta a la piedra. Mesas en el salón y en la vereda.</p>
+    </div>
+    <div class="side">
+      <div class="hours" id="hrs"></div>
+      <div class="row"><a class="btn pri" href="#reservas">Reservar mesa</a><a class="btn sec" href="#carta">Ver la carta</a></div>
+    </div>
+  </div>
+  <div class="fig" aria-label="Ilustración de la parrilla con cortes sobre las brasas">
+    <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" role="img">
+      <defs>
+        <radialGradient id="glow" cx=".5" cy="1" r=".7"><stop offset="0" stop-color="#ff7a2e" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a2e" stop-opacity="0"/></radialGradient>
+        <linearGradient id="meat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5452b"/><stop offset="1" stop-color="#6e2414"/></linearGradient>
+        <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5f63"/><stop offset="1" stop-color="#2c2f32"/></linearGradient>
+        <symbol id="smk" viewBox="0 0 60 120" overflow="visible"><path d="M30 120C10 95 50 80 30 55S50 15 30 0" fill="none" stroke="#e9e6dc" stroke-width="10" stroke-linecap="round" opacity=".55"/></symbol>
+      </defs>
+      <rect width="1200" height="400" fill="#1c2621"/>
+      <ellipse cx="600" cy="400" rx="620" ry="230" fill="url(#glow)"/>
+      <g class="smoke"><use href="#smk" x="380" y="120" width="60" height="120"/></g>
+      <g class="smoke b"><use href="#smk" x="610" y="110" width="60" height="120"/></g>
+      <g class="smoke c"><use href="#smk" x="820" y="125" width="60" height="120"/></g>
+      <!-- brick base -->
+      <rect x="120" y="330" width="960" height="70" fill="#7a3b26"/>
+      <g fill="#5e2c1b" id="bricks"></g>
+      <!-- embers -->
+      <g id="coals"></g>
+      <!-- grill -->
+      <rect x="150" y="272" width="900" height="14" rx="4" fill="url(#iron)"/>
+      <g id="bars" fill="#3a3e41"></g>
+      <rect x="150" y="300" width="900" height="8" rx="3" fill="#2c2f32"/>
+      <!-- cuts -->
+      <g>
+        <path d="M230 270Q220 238 260 230L380 226Q420 228 414 256Q410 274 380 276L250 278Q234 278 230 270Z" fill="url(#meat)"/>
+        <path d="M252 236Q300 230 392 232" stroke="#f2e2c8" stroke-width="10" stroke-linecap="round" fill="none" opacity=".9"/>
+        <g stroke="#2b120b" stroke-width="5" opacity=".7"><path d="M280 244L270 268M320 242L310 268M360 242L350 268"/></g>
+        <path d="M470 272Q462 246 500 240Q540 230 590 238Q624 246 616 266Q610 278 580 278L490 279Q474 279 470 272Z" fill="url(#meat)"/>
+        <g stroke="#2b120b" stroke-width="5" opacity=".7"><path d="M510 250L500 272M550 248L540 272M590 250L580 272"/></g>
+        <g fill="#8a3420"><ellipse cx="700" cy="262" rx="44" ry="14"/><ellipse cx="770" cy="258" rx="40" ry="13"/><ellipse cx="836" cy="262" rx="38" ry="13"/></g>
+        <g fill="#c9572f" opacity=".6"><ellipse cx="692" cy="256" rx="26" ry="4"/><ellipse cx="764" cy="252" rx="24" ry="4"/><ellipse cx="830" cy="256" rx="22" ry="4"/></g>
+        <circle cx="930" cy="256" r="34" fill="#f1d58c"/><circle cx="930" cy="256" r="34" fill="none" stroke="#c48a3a" stroke-width="6"/>
+        <path d="M908 248Q930 236 952 250" stroke="#fff6d8" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="band" id="carta">
+  <div class="wrap">
+    <h2>La carta</h2>
+    <p class="lead">Las porciones de parrilla son para una persona con hambre. La provoleta y las achuras, para compartir.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Filtrar la carta"></div>
+    <div class="menu" id="menu"></div>
+    <p class="note">Carta y precios de ejemplo para esta maqueta. Avisá alergias al reservar.</p>
+  </div>
+</section>
+
+<section class="band res" id="reservas">
+  <div class="wrap rgrid">
+    <div>
+      <h2>Reservá tu mesa</h2>
+      <p class="lead" style="margin:10px 0 24px">Guardamos la mesa 15 minutos. Para grupos de más de 10 personas, escribinos y armamos un menú.</p>
+      <div class="f"><span class="lbl" id="pl">Personas</span><div class="step" role="group" aria-labelledby="pl"><button type="button" id="minus" aria-label="Una persona menos">−</button><output id="pp">4 personas</output><button type="button" id="plus" aria-label="Una persona más">+</button></div></div>
+      <div class="f"><span class="lbl" id="dl">Día</span><div class="chips" id="days" role="group" aria-labelledby="dl"></div></div>
+      <div class="f"><span class="lbl" id="tl">Horario</span><div class="chips" id="times" role="group" aria-labelledby="tl"></div></div>
+      <div class="f"><span class="lbl" id="sl">Dónde</span><div class="chips" id="zone" role="group" aria-labelledby="sl"></div></div>
+      <div class="f"><label class="lbl" for="nom">A nombre de</label><input id="nom" autocomplete="name" placeholder="Nombre y apellido"></div>
+    </div>
+    <div class="board" aria-live="polite">
+      <div class="hand" style="font-size:34px">Tu reserva</div>
+      <dl id="sum"></dl>
+      <a class="btn pri" id="wa" href="#" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+      <p class="ok">O llamá al <strong>11 5555-0188</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="donde">
+  <div class="wrap info">
+    <div><h3>Dónde estamos</h3><p><strong>Gorriti 4870</strong>, Palermo, CABA.<br>A tres cuadras de Plaza Serrano.</p></div>
+    <div><h3>Contacto</h3><p>WhatsApp: <strong>11 5555-0188</strong><br>Email: <strong>reservas@labrasa.com.ar</strong></p></div>
+    <div><h3>Bueno saber</h3><p>Hay opciones sin TACC y vegetarianas. Aceptamos efectivo, débito, crédito y transferencia.</p></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+  <span>Parrilla La Brasa · Palermo, CABA</span>
+  <span>Página de ejemplo: el negocio, los datos y los precios son ficticios.</span>
+</div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const M = [
+    {c:'Parrilla',n:'Bife de chorizo',d:'400 g, madurado 21 días.',p:'$ 24.500',t:['Sin TACC']},
+    {c:'Parrilla',n:'Entraña',d:'Fina y jugosa, a punto de la casa.',p:'$ 22.000',t:['Sin TACC']},
+    {c:'Parrilla',n:'Asado de tira',d:'Corte ancho, cocción lenta a la leña.',p:'$ 19.800',t:['Sin TACC']},
+    {c:'Parrilla',n:'Vacío',d:'Para dos, con la grasa bien dorada.',p:'$ 36.000',t:['Sin TACC']},
+    {c:'Achuras',n:'Mollejas al limón',d:'De corazón, crocantes por fuera.',p:'$ 16.500',t:['Sin TACC']},
+    {c:'Achuras',n:'Chorizo y morcilla',d:'De elaboración propia.',p:'$ 7.900',t:[]},
+    {c:'Entradas',n:'Provoleta a la piedra',d:'Con orégano, ají molido y aceite de oliva.',p:'$ 11.200',t:['Veggie','Sin TACC']},
+    {c:'Entradas',n:'Empanadas de carne cortada a cuchillo',d:'Fritas o al horno, la unidad.',p:'$ 3.400',t:[]},
+    {c:'Guarniciones',n:'Papas fritas rústicas',d:'Con cáscara y sal de Maras.',p:'$ 8.200',t:['Veggie']},
+    {c:'Guarniciones',n:'Verduras grilladas',d:'Morrón, zapallo, berenjena y cebolla.',p:'$ 9.600',t:['Veggie','Sin TACC']},
+    {c:'Postres',n:'Flan casero',d:'Con dulce de leche y crema.',p:'$ 6.900',t:['Veggie','Sin TACC']},
+    {c:'Postres',n:'Panqueques con dulce de leche',d:'Quemados con azúcar.',p:'$ 7.200',t:['Veggie']}
+  ];
+  const F = ['Todo','Parrilla','Achuras','Entradas','Guarniciones','Postres','Veggie','Sin TACC'];
+  let f = 'Todo';
+  const drawMenu = () => {
+    const list = M.filter(m => f === 'Todo' || m.c === f || m.t.includes(f));
+    $('menu').innerHTML = list.length ? list.map(m => `<div class="dish"><h3>${m.n}</h3><span class="pr">${m.p}</span><div><p>${m.d}</p>${m.t.length ? `<div class="tags">${m.t.map(t => `<span>${t}</span>`).join('')}</div>` : ''}</div></div>`).join('') : '<p class="empty">No hay platos en esta categoría.</p>';
+  };
+  $('tabs').innerHTML = F.map(x => `<button type="button" class="tab" aria-pressed="${x === f}">${x}</button>`).join('');
+  $('tabs').addEventListener('click', e => {
+    const b = e.target.closest('.tab'); if (!b) return;
+    f = b.textContent;
+    for (const t of $('tabs').children) t.setAttribute('aria-pressed', t === b);
+    drawMenu();
+  });
+  drawMenu();
+
+  // hours: Mon closed; Tue-Sun 12-16 and 20-00
+  const H = {lunch:[12,16], dinner:[20,24]};
+  const now = new Date(), wd = now.getDay(), h = now.getHours() + now.getMinutes() / 60;
+  const openDay = wd !== 1;
+  const isOpen = openDay && ((h >= H.lunch[0] && h < H.lunch[1]) || (h >= H.dinner[0] && h < H.dinner[1]));
+  const op = $('open');
+  op.classList.toggle('on', isOpen);
+  op.lastElementChild.textContent = isOpen ? 'Abierto ahora' : !openDay ? 'Hoy cerrado, abrimos mañana a las 12' : h < 12 ? 'Abrimos hoy a las 12' : h < 20 ? 'Abrimos hoy a las 20' : 'Cerrado, abrimos mañana a las 12';
+  $('hrs').innerHTML = '<b>Martes a domingo</b><span>12 a 16 h y 20 a 0 h</span><b>Lunes</b><span>Cerrado</span>';
+
+  // grill drawing
+  let bars = '', coals = '', bricks = '';
+  for (let x = 160; x < 1050; x += 22) bars += `<rect x="${x}" y="270" width="6" height="34" rx="2"/>`;
+  let s = 7;
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 70; i++) { const x = 140 + rnd() * 920, y = 312 + rnd() * 18, r = 8 + rnd() * 12; coals += `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${r.toFixed(0)}" ry="${(r * .55).toFixed(0)}" fill="${rnd() > .45 ? '#ff7a2e' : '#3a1d14'}" opacity="${(.6 + rnd() * .4).toFixed(2)}"/>`; }
+  for (let r = 0; r < 3; r++) for (let x = 120 + (r % 2) * 40; x < 1080; x += 80) bricks += `<rect x="${x + 3}" y="${334 + r * 22}" width="74" height="18" rx="2"/>`;
+  document.getElementById('bars').innerHTML = bars;
+  document.getElementById('coals').innerHTML = coals;
+  document.getElementById('bricks').innerHTML = bricks;
+
+  // reservation
+  const st = {p:4, day:0, time:null, zone:0};
+  const days = [];
+  const d = new Date(now);
+  if (h >= 22) d.setDate(d.getDate() + 1);
+  while (days.length < 7) { if (d.getDay() !== 1) days.push(new Date(d)); d.setDate(d.getDate() + 1); }
+  const TIMES = ['12:30','13:30','14:30','20:30','21:30','22:30'];
+  const Z = [['Salón','adentro'],['Vereda','afuera']];
+  const fw = new Intl.DateTimeFormat('es-AR', {weekday:'short'}), fl = new Intl.DateTimeFormat('es-AR', {weekday:'long', day:'numeric', month:'long'});
+  const isToday = x => x.toDateString() === now.toDateString();
+  const past = t => isToday(days[st.day]) && +t.split(':')[0] + (+t.split(':')[1]) / 60 <= h + 0.5;
+  const drawChips = () => {
+    $('days').innerHTML = days.map((x, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="${i === st.day}">${isToday(x) ? 'Hoy' : fw.format(x).replace('.', '')}<small>${x.getDate()}/${x.getMonth() + 1}</small></button>`).join('');
+    if (st.time !== null && past(TIMES[st.time])) st.time = null;
+    if (st.time === null) st.time = TIMES.findIndex(t => !past(t) && t >= '20');
+    if (st.time < 0) st.time = TIMES.findIndex(t => !past(t));
+    $('times').innerHTML = TIMES.map((t, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="${i === st.time}" ${past(t) ? 'disabled' : ''}>${t}<small>${+t.split(':')[0] < 17 ? 'almuerzo' : 'cena'}</small></button>`).join('');
+    $('zone').innerHTML = Z.map((z, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="${i === st.zone}">${z[0]}<small>${z[1]}</small></button>`).join('');
+  };
+  const bind = (id, key) => $(id).addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b || b.disabled) return;
+    st[key] = +b.dataset.i; render();
+  });
+  bind('days', 'day'); bind('times', 'time'); bind('zone', 'zone');
+  $('minus').addEventListener('click', () => { st.p = Math.max(1, st.p - 1); render(); });
+  $('plus').addEventListener('click', () => { st.p = Math.min(10, st.p + 1); render(); });
+  $('nom').addEventListener('input', () => render(true));
+  const render = keepChips => {
+    if (!keepChips) drawChips();
+    $('pp').textContent = st.p + (st.p === 1 ? ' persona' : ' personas');
+    const rows = [['Personas', String(st.p)], ['Día', fl.format(days[st.day])], ['Horario', st.time >= 0 ? TIMES[st.time] + ' h' : 'Sin horarios hoy'], ['Mesa', Z[st.zone][0]], ['Nombre', $('nom').value.trim() || 'Falta completar']];
+    const dl = $('sum'); dl.textContent = '';
+    for (const [k, v] of rows) { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); }
+    const txt = 'Hola, quiero reservar en La Brasa.\n' + rows.map(r => r[0] + ': ' + r[1]).join('\n');
+    $('wa').href = 'https://wa.me/5491155550188?text=' + encodeURIComponent(txt);
+  };
+  render();
+}
+</script>
+</body>
+</html>
